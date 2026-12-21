@@ -17,9 +17,20 @@ EXCLUDES="
 --exclude=/lost+found
 --exclude=/var/cache/*
 --exclude=/var/tmp/*
+--exclude=/home/thiew/.cache/*
+--exclude=/home/thiew/snap/*
+--exclude=/home/thiew/npm/*
+--exclude=/home/thiew/.android/*
+--exclude=/home/thiew/.platformio/*
+--exclude=/home/thiew/.var/*
+--exclude=/home/thiew/.copilot/*
+--exclude=/home/thiew/.steam/*
+--exclude=/home/thiew/.wine/*
+--exclude=/home/thiew/.gradle/*
+--exclude=/home/thiew/.arduino15/*
+--exclude=/media/*
 "
 
-# --exclude=/media/*
 # Run rsync with progress display
-rsync -avh --info=progress2 --delete $EXCLUDES "$SOURCE" "$DEST"
+rsync -ah --info=progress2 --delete $EXCLUDES "$SOURCE" "$DEST" 2> /home/thiew/.log/backup-errors.log
 

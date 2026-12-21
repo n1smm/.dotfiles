@@ -57,6 +57,10 @@ vim.o.tabstop = 4
 -- Use actual tab characters instead of spaces when indenting
 vim.o.expandtab = false
 
+-- ALE's asm linters (gcc, llvm_mc) assume GNU/LLVM assembly syntax and flag
+-- NASM-syntax files (e.g. first.s) with bogus errors. asm-lsp handles asm.
+vim.g.ale_linters = vim.tbl_deep_extend("force", vim.g.ale_linters or {}, { asm = {} })
+
 --vim rest console
 vim.g.vrc_show_command = 1
 vim.g.vrc_show_response = 1
@@ -142,6 +146,16 @@ function SudoWrite()
 
     -- Notify the user
     print("File saved with sudo permissions.")
+end
+
+function DiagnosticToggle()
+	local enabled = vim.diagnostic.is_enabled({bufnr = 0})
+	vim.diagnostic.enable(not enabled, {bufnr = 0})
+	if enabled then
+		print("diagnostics disabled")
+	else
+		print("diagnostics enabled")
+	end
 end
 
 -- 5108: Error executing lua [string ":source (no file)"]:2: loop or previous error loading module 'nism.

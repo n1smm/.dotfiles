@@ -7,6 +7,9 @@ export PATH="/home/thiew/git_apps/emsdk/upstream/emscripten:$PATH"
 export PATH="$PATH:/home/thiew/.foundry/bin"
 export PG_OF_PATH="/home/thiew/git_apps/openFrameworks_gcc6_64"
 export PATH="/opt/nvim-linux-x86_64/bin:$PATH"
+export PATH=$HOME/.local/state/nix/profiles/per-user/thiew/profile/bin:$PATH
+export NIX_CONF_DIR=$HOME/.config/nix
+export EDITOR="nvim"
 
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
@@ -63,6 +66,14 @@ alias projucer-host="/home/thiew/git_apps/juce/extras/AudioPluginHost/Builds/Lin
 #nvim source
 alias nvimSource="source ~/.config/nvim/lua/nism/init.lua"
 
+#Godot
+# alias godot="/home/thiew/git_apps/godot/Godot_v4.5.1-stable_linux.x86_64"
+alias godot="/home/thiew/git_apps/godot/Godot_v4.6-stable_linux.x86_64"
+
+#c/cpp templates
+alias cpp_template="/home/thiew/.scripts/create_cpp_template_dir.sh"
+alias cpp_class="/home/thiew/.scripts/create_cpp_class.sh"
+
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
@@ -75,3 +86,6 @@ source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 fpath=(/home/thiew/.local/share/zsh-completion/completions $fpath) # avalanche completion
 rm -f ~/.zcompdump; compinit # avalanche completion
+export PATH=$HOME/.local/state/nix/profiles/per-user/thiew/profile/bin:$PATH
+
+if [ -e /home/thiew/.nix-profile/etc/profile.d/nix.sh ]; then . /home/thiew/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer

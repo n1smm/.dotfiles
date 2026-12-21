@@ -24,6 +24,7 @@ require("mason-lspconfig").setup({
     "sqlls",
     "emmet_ls",
     "solidity_ls",
+	"glsl_analyzer"
   },
 })
 
@@ -40,6 +41,7 @@ local function on_attach(client, bufnr)
   vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
   vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
   vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+  vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, opts)
 
   if client.supports_method("textDocument/formatting") then
     vim.keymap.set("n", "<leader>f", function()
@@ -108,6 +110,35 @@ vim.lsp.config("arduino_language_server", {
   filetypes = { "arduino" },
 })
 
+-- Godot
+local port = tonumber(os.getenv("GDScript_Port")) or 6005
+local cmd = vim.lsp.rpc.connect('127.0.0.1', tonumber(port))
+
+vim.lsp.config("gdscript", {
+  cmd = cmd,
+  filetypes = { "gd", "gdscript", "gdscript3" },
+  root_markers = { "project.godot", ".git" },
+  on_attach = on_attach,
+  capabilities = capabilities,
+})
+
+vim.lsp.config("glsl_analyzer", {
+	cmd = {'glsl_analyzer' },
+	filetypes = { 'glsl' },
+	root_markers = { '.git', '.glsl_analyzer.toml' },
+})
+
+-- asm-lsp: reads its config from a .asm-lsp.toml in the project root
+-- (assembler/instruction_set etc.). LSP "settings" are ignored by it,
+-- so we only make the launch explicit here.
+vim.lsp.config("asm_lsp", {
+	cmd = { vim.fn.stdpath("data") .. "/mason/bin/asm-lsp" },
+	filetypes = { "asm", "vmasm" },
+	root_markers = { ".asm-lsp.toml", ".git" },
+})
+
+
+
 ------------------------------------------------------------
 -- Enable servers
 ------------------------------------------------------------
@@ -129,6 +160,9 @@ for _, server in ipairs({
   "emmet_ls",
   "solidity_ls",
   "arduino_language_server",
+  "gdscript",
+  "glsl_analyzer",
+  "asm_lsp"
 }) do
   pcall(vim.lsp.enable, server)
 end

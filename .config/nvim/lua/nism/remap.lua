@@ -35,6 +35,9 @@ vim.keymap.set("n", "<leader>fq", '<cmd>lua ForceQuit()<CR>')
 --sudo write
 vim.api.nvim_set_keymap('n', '<leader>ws', ':lua SudoWrite()<CR>', { noremap = true, silent = true })
 
+-- diagnostic toggle
+vim.api.nvim_set_keymap('n', '<leader>dg', ':lua DiagnosticToggle()<CR>', {noremap = true, silent = true})
+
 -- switch windows ; w = Window hjkl= direction
 -- vim.keymap.set("n", "<leader>wl", '<C-w>l')
 -- vim.keymap.set("n", "<leader>wh", '<C-w>h')
@@ -66,6 +69,7 @@ vim.keymap.set("i", "<A-n>", '<C-c>')
 vim.keymap.set('n', '<leader>s', ':SearchBoxIncSearch<CR>')
 
 vim.keymap.set('n', '<leader>so', ':source $MYVIMRC<CR>', {noremap = true})
+
 
 
 --change the background color for this session

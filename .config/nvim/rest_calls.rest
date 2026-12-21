@@ -1,0 +1,37 @@
+# http://localhost:8000
+https://api.anthropic.com/
+
+GET v1/models?beta=true
+
+# Content-Type: application/json; charset=utf-8
+# Authorization: Bearer e1d803f580fe98a80073969672ad3923251eccc2fd3dfc90f0b294428d970901
+# Cookie: sth=sth; ads_id=this-one&boo
+# X-Token: my=token; valueh; 43902890482
+
+
+
+# GET /items3/
+# POST /users/
+# {
+# 	"email": "tjaz@tjaz.com",
+# 	"passwd": "12345"
+# }
+# POST /items3/
+# {
+# 	"name": "namuy",
+# 	"description": "dscriptt"
+# }
+
+# PUT /items/user/1
+# {
+# 	"item": {
+# 		"id": 2,
+# 		"price": 3.14,
+# 		"description": "fuul"
+# 	},
+# 	"user": {
+# 		"name": "Hashib"
+# 	},
+# 	"ran": "bibiib"
+# }
+

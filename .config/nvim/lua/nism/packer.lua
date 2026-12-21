@@ -47,6 +47,16 @@ return require('packer').startup(function(use)
   		-- commit = '1a31f824b9cd5bc6f342fc29e9a53b60d74af245',
 	}
 
+  -- for linters and fixers (code formatting)
+  use {'dense-analysis/ale'}
+
+
+  --kitty terminal integration
+  use {
+	  'knubie/vim-kitty-navigator',
+	  run = 'cp ./*.py ~/.config/kitty/'
+  }
+
   -- necessary for autocompletion and snippets
   use {'neovim/nvim-lspconfig'}
   use {'hrsh7th/nvim-cmp'}
@@ -77,6 +87,9 @@ return require('packer').startup(function(use)
 	  },
   })
 
+  -- vim-test (inline testing)
+  use ('vim-test/vim-test')
+
   ----- 42-school must extensions
   use ('42Paris/42header')
   use ('cacharle/c_formatter_42.vim')
@@ -91,15 +104,47 @@ return require('packer').startup(function(use)
   })
   use('epilande/vim-react-snippets')
 
+-- browse mdn mozilla docs
+  use({
+    'lalitmee/browse.nvim',
+    requires = { 'nvim-telescope/telescope.nvim' },
+    cmd = { 'Browse', 'BrowseVisual' },
+    keys = { { 'gB', '<cmd>Browse<CR>' } },
+    config = function()
+      require('browse').setup({})
+    end,
+  })
 
-  --------backend, databases, etc.
+
+
+---- NOTE TAKING, TEXT, PROSE WRITING -----
+
+-- latex compiling and editing
+  use({'lervag/vimtex',
+	tag = "v2.15",
+	config = function()
+	  vim.g.vimtext_view_method = "zathura"
+	end
+  })
+
+-- obsidian extension
+  use({'obsidian-nvim/obsidian.nvim'})
+
+-- pencil.vim for soft line breaks
+  use('preservim/vim-pencil')
+
+
+
+
+  -------- BACKEND, DATABASES, ETC. ---------------
+
   --database manager
   use('tpope/vim-dadbod')
   use('kristijanhusak/vim-dadbod-ui')
   use('kristijanhusak/vim-dadbod-completion')
   --rest client
   -- use('NTBBloodbath/rest.nvim')
-  use('diepm/vim-rest-console')
+  -- use('diepm/vim-rest-console')
 
 
   --debugger DAP
@@ -117,33 +162,63 @@ return require('packer').startup(function(use)
 
   --------- MISCELLANEOUS PLUGINS / coding environments ----------------
 
-  ------ AI -------
-  ----copilot
-  use ('github/copilot.vim')
-  ----copilot chat
+  -------------- MUSIC ------------------
+  --supercolider vim plug
+  -- use {'supercollider/scvim'}
+  --supercolider nvim plug
+  use {'davidgranstrom/scnvim'}
+  --tidalcycles
+  use {'tidalcycles/vim-tidal'}
+
+  -------- AI -------
   use {
-		  "CopilotC-Nvim/CopilotChat.nvim",
-		  branch = "main",
-		  dependencies = {
-			  { "zbirenbaum/copilot.lua" }, -- or github/copilot.vim
-			  { "nvim-lua/plenary.nvim" }, -- for curl, log wrapper
-		  },
-		  opts = {
-			  debug = true, -- Enable debugging
-			  -- See Configuration section for rest
-		  },
-		  -- See Commands section for default commands if you want to lazy load on them
-  }
-  -- use({
-	  -- 'olimorris/codecompanion.nvim',
-	  -- tag = '^18.0.0',
-	  -- config = function()
-		  -- require('codecompanion').setup()
-	  -- end,
-	  -- requires = {
-		  -- 'nvim-lua/plenary.nvim',
-	  -- }
-  -- })
+		"olimorris/codecompanion.nvim",
+		requires = {
+			"nvim-lua/plenary.nvim",
+			"nvim-treesitter/nvim-treesitter",
+		},
+		opts = {
+			log_level = "DEBUG",
+		},
+	}
+
+  ------copilot
+  --use ('github/copilot.vim')
+  ------copilot chat
+  --use {
+		  --"CopilotC-Nvim/CopilotChat.nvim",
+		  --branch = "main",
+		  --dependencies = {
+			  --{ "zbirenbaum/copilot.lua" }, -- or github/copilot.vim
+			  --{ "nvim-lua/plenary.nvim" }, -- for curl, log wrapper
+		  --},
+		  --opts = {
+			  --debug = true, -- Enable debugging
+			  ---- See Configuration section for rest
+		  --},
+		  ---- See Commands section for default commands if you want to lazy load on them
+  --}
+
+
+  --arduino environment
+  use {'stevearc/vim-arduino'}
+  -- use {'sudar/vim-arduino-syntax'}
+
+  --solidity
+  use {'tomlion/vim-solidity'}
+  -- use {'ChristianChiarulli/vim-solidity'}
+
+
+
+  -- fast typing plugin
+  use {'nvzone/typr',
+  		requires = 'nvzone/volt',
+		config = function()
+			require("typr").setup({})
+		end,
+		cmd = { "Typr", "TyprStats" },
+	}
+
 
 	  --auto save
   -- use({
@@ -158,24 +233,6 @@ return require('packer').startup(function(use)
   -- })
 
 
-  --arduino environment
-  use {'stevearc/vim-arduino'}
-  -- use {'sudar/vim-arduino-syntax'}
-
-  --solidity
-  use {'tomlion/vim-solidity'}
-  -- use {'ChristianChiarulli/vim-solidity'}
-
-
-  --MUSIC
-  --supercolider vim plug
-  -- use {'supercollider/scvim'}
-  --supercolider nvim plug
-  use {'davidgranstrom/scnvim'}
-  --tidalcycles
-  use {'tidalcycles/vim-tidal'}
-
-
 
 
 
@@ -183,6 +240,8 @@ return require('packer').startup(function(use)
 
   -- easy commenting
   use ('tpope/vim-commentary')
+
+  use ('tpope/vim-surround')
 
   -- prettier to the eye
   use ('MunifTanjim/nui.nvim')
@@ -213,10 +272,5 @@ return require('packer').startup(function(use)
   --multiline editing
   -- use('mg979/vim-visual-multi')
 
-  --kitty terminal integration
-  use {
-	  'knubie/vim-kitty-navigator',
-	  run = 'cp ./*.py ~/.config/kitty/'
-  }
 
 end)

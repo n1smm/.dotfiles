@@ -35,7 +35,7 @@ local ignore_filetypes_list = {
 	"%.mp3", "%.flac", "%.wav", "%.ogg", "%.m4a", "%.opus", "%.flv",
 	"%.mov", "%.wmv", "%.webm", "%.m4v", "%.mpg", "%.mpeg",
 	"%.m2ts", "%.vob", "%.iso", "%.bin", "node_modules", "%.exe",
-	".git",
+	".git", ".cache", "cache",
 }
 
 

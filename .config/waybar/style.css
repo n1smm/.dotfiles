@@ -116,6 +116,7 @@ tooltip {
 #bluetooth,
 #custom-cliphist,
 #clock,
+#custom-calendar,
 #custom-cpuinfo,
 #cpu,
 #custom-gpuinfo,
@@ -208,6 +209,7 @@ tooltip {
 
 #backlight,
 #clock,
+#custom-calendar
 #battery{
     color: @beigish;
 }
